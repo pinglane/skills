@@ -1,0 +1,11 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local environment files never belong in this public repository
+.env
+.env.*
+*.local.json
+.claude/settings.local.json

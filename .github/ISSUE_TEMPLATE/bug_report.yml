@@ -1,0 +1,31 @@
+name: Bug report
+description: The plugin, a skill or a PingLane tool did something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please never paste tokens, passwords, store data or
+        shopper details here: this repository is public.
+  - type: input
+    id: assistant
+    attributes:
+      label: AI assistant and version
+      placeholder: Claude Code 2.x, Cursor 1.x, Codex …
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you asked, what the assistant did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Ask: "Create a campaign for …"
+        2. The assistant calls …
+        3. …

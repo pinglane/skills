@@ -1,0 +1,11 @@
+name: Idea or request
+description: Something the plugin or its skills should do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The task you want to do with your AI assistant and PingLane.
+    validations:
+      required: true
