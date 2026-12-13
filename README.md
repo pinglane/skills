@@ -60,6 +60,26 @@ https://mcp.pinglane.com/mcp
 The skills in `skills/` follow the open Agent Skills format, so assistants that support
 skills can use them too.
 
+## Uninstall
+
+### Claude Code
+
+```
+/plugin uninstall pinglane@pinglane
+/plugin marketplace remove pinglane
+```
+
+### Other assistants
+
+Remove the PingLane MCP server (`https://mcp.pinglane.com/mcp`) from your assistant's
+MCP settings.
+
+### Then revoke access in PingLane
+
+Uninstalling removes PingLane from your assistant, but the connection you approved stays
+active until you revoke it. In the PingLane dashboard, open
+**Account menu → AI agents (MCP)** and click **Revoke** next to the connection.
+
 ## Your data and access
 
 - You choose read-only or read-and-write access when you approve the connection.
