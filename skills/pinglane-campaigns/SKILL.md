@@ -76,7 +76,7 @@ save a draft and let the owner review it in the dashboard.
 | **Scheduled** | Waiting for its time | `update_campaign`, `delete_campaign` |
 | **Sending** | Handing notifications to push services | `cancel_campaign` stops the rest |
 | **Sent** | Finished | Read results; `resend_campaign` sends it again |
-| **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or uninstalling the app | `delete_campaign`, or create a new one |
+| **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or uninstalling the app. `list_campaigns` and `get_campaign` give the reason in `cancelled_reason` | `delete_campaign`, or create a new one |
 
 `resend_campaign` creates a new campaign with the same content and sends it now to
 everyone who matches its audience at that moment. If its segment is no longer active, the
