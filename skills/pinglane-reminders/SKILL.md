@@ -106,9 +106,13 @@ of the `schedule` field:
   and `next_run_at`, `last_sent_at` and `executions` keep moving although nothing is
   sent. Choosing a new segment or turning the segment back on does not start it again:
   create a new reminder and deactivate the old one. Check with `get_segment_usage`
-  before turning off or deleting a segment. To check a reminder, compare Sent in
-  `list_reminders` with `last_sent_at`: a recent last send with no rise in Sent means it
-  has stopped. A stopped reminder is also missing from `get_segment_usage`.
+  before turning off or deleting a segment. To check an `ACTIVE` reminder that targets a
+  segment, call `get_segment_usage` with its `segment_id`. If the reminder is not in the
+  list (and the list is not cut short: compare with `reminder_total`), it has stopped. If
+  the segment is not found, it was deleted, and the reminder has stopped or will at its
+  next run. A flat Sent alone is not proof: a send skipped at the monthly limit, or a
+  segment that matched nobody, also leaves Sent unchanged. Never deactivate a reminder on
+  that hint alone.
 - Results (Sent, Views, Clicks, View Rate, CTR, Orders, Attributed Revenue) add up across
   every send of the reminder. Read them with `list_reminders`; `get_reminder` has no
   results.
