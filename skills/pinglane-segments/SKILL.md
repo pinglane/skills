@@ -154,12 +154,13 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   draft, scheduled and sending campaigns and the active, paused and draft reminders that
   use the segment; `campaign_total` and `reminder_total` are the full counts, and the
   lists can be shorter. A scheduled or sending campaign that comes due (or is still
-  sending) while its segment is inactive or deleted is **cancelled**, not delayed; one
-  that is mid-send stops part-way. While the segment is turned off, an active reminder
+  sending) while its segment is inactive is **cancelled**, not delayed; one that is
+  mid-send stops part-way. Deleting the segment cancels its scheduled campaigns right
+  away, and a campaign that is still sending stops part-way. While the segment is turned off, an active reminder
   **skips** each send that comes due: it stays **Active**, or becomes **Completed** if
   that skipped send was its last; otherwise it sends again at its next run once the
   segment is on again or the reminder uses another segment, but skipped sends are not
-  sent later. Deleting the segment instead **cancels** its active and paused reminders
+  sent later. Deleting the segment also **cancels** its active and paused reminders
   right away, because a deleted segment cannot come back; a cancelled reminder cannot be
   turned back on. A draft cannot send while its segment is off or deleted. Turning the
   segment back on before anything is due avoids all of this; turning it on later does
