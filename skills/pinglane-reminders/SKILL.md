@@ -77,7 +77,7 @@ of the `schedule` field:
 | Status | Meaning |
 | --- | --- |
 | **Draft** | Saved, nothing sends |
-| **Active** | Live; shows the next run and last send. One whose segment was turned off or deleted when a send was due shows these too but sends nothing, see below |
+| **Active** | Live; shows the next run and last send. While its segment is turned off or deleted, each send is skipped, see below |
 | **Paused** | The app was uninstalled; resumes if it is reinstalled within 90 days |
 | **Completed** | All sends done: a one-time reminder sent, or the stop rule was reached |
 | **Cancelled** | Stopped for good with `deactivate_reminder` |
@@ -101,20 +101,18 @@ of the `schedule` field:
 - A segment is checked at each send, so new matching shoppers are included.
 - If the monthly limit is reached when a send is due, that one is skipped, not sent late.
   A skipped send still counts toward `max_occurrences`.
-- If the target segment is turned off or deleted when a send is due, the reminder stops
-  for good. It can still show as `ACTIVE`, or as `COMPLETED` if that was its last run,
-  and `next_run_at`, `last_sent_at` and `executions` keep moving although nothing is
-  sent. Choosing a new segment or turning the segment back on does not start it again:
-  create a new reminder and deactivate the old one. Check with `get_segment_usage`
-  before turning off or deleting a segment. To check an `ACTIVE` reminder that targets a
-  segment, call `get_segment_usage` with its `segment_id`. If the reminder is not in the
-  list (and the list is not cut short: compare with `reminder_total`), it has stopped. If
-  the segment is not found, it was deleted, and the reminder has stopped or will at its
-  next run. If the reminder is listed, also read the segment with `get_segment`: if it is
-  `INACTIVE`, the reminder will stop at its next run unless the segment is turned back on
-  or the reminder is moved to another segment first. A flat Sent alone is not proof: a send skipped at the monthly limit, or a
-  segment that matched nobody, also leaves Sent unchanged. Never deactivate a reminder on
-  that hint alone.
+- If the target segment is turned off or deleted when a send is due, that send is
+  skipped, like a send at the monthly limit: it is not sent later, and it still counts
+  toward `max_occurrences`. The reminder stays `ACTIVE`, and `next_run_at`,
+  `last_sent_at` and `executions` keep moving although nothing was sent. It sends again
+  at its next run once the segment is turned back on, or after you move it to another
+  segment with `update_reminder`. Check with `get_segment_usage` before turning off or
+  deleting a segment. To check whether an `ACTIVE` reminder is skipping its sends, read
+  its segment with `get_segment`: `INACTIVE` means every send is skipped until the
+  segment is on again, and a segment that is not found was deleted, so the reminder
+  needs another segment. A flat Sent alone is not proof: a send skipped at the monthly
+  limit, or a segment that matched nobody, also leaves Sent unchanged. Never deactivate a
+  reminder on that hint alone.
 - Results (Sent, Views, Clicks, View Rate, CTR, Orders, Attributed Revenue) add up across
   every send of the reminder. Read them with `list_reminders`; `get_reminder` has no
   results.
