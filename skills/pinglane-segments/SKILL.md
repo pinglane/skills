@@ -148,11 +148,17 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   back on. Nothing is deleted. Asking for the status it already has returns an error, so
   check it with `get_segment` first.
 - `delete_segment` removes it for good. The first call returns a summary naming the
-  segment; show it to the owner and call again with `confirm: true` after they say yes.
-- **Before you turn off or delete a segment,** check `list_campaigns` and
-  `list_reminders`. A scheduled campaign or reminder send that comes due while its
-  segment is inactive or deleted is **cancelled**, not delayed. Turning the segment back
-  on later does not send it. Warn the owner.
+  segment and the campaigns and reminders that still send to it; show it to the owner
+  and call again with `confirm: true` after they say yes.
+- **Before you turn off or delete a segment,** call `get_segment_usage`. It lists the
+  draft, scheduled and sending campaigns and the active, paused and draft reminders that
+  use the segment. A scheduled campaign that comes due while its segment is inactive or
+  deleted is **cancelled**, not delayed. An active reminder that comes due then **stops
+  for good** and has to be created again. A draft needs another segment before it can
+  send. Turning the segment back on later does not undo this, so warn the owner, and
+  move those campaigns and reminders to another segment first, or turn the segment back
+  on before any of them is due.
+- `set_segment_status` to `INACTIVE` also returns a warning naming what stops sending.
 
 ## Learn more
 
