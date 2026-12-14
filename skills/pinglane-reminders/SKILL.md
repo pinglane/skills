@@ -110,7 +110,9 @@ of the `schedule` field:
   segment, call `get_segment_usage` with its `segment_id`. If the reminder is not in the
   list (and the list is not cut short: compare with `reminder_total`), it has stopped. If
   the segment is not found, it was deleted, and the reminder has stopped or will at its
-  next run. A flat Sent alone is not proof: a send skipped at the monthly limit, or a
+  next run. If the reminder is listed, also read the segment with `get_segment`: if it is
+  `INACTIVE`, the reminder will stop at its next run unless the segment is turned back on
+  or the reminder is moved to another segment first. A flat Sent alone is not proof: a send skipped at the monthly limit, or a
   segment that matched nobody, also leaves Sent unchanged. Never deactivate a reminder on
   that hint alone.
 - Results (Sent, Views, Clicks, View Rate, CTR, Orders, Attributed Revenue) add up across
