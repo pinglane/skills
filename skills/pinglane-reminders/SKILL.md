@@ -77,7 +77,7 @@ of the `schedule` field:
 | Status | Meaning |
 | --- | --- |
 | **Draft** | Saved, nothing sends |
-| **Active** | Live; shows the next run and last send. While its segment is turned off or deleted, each send is skipped, and a skipped last send leaves it `COMPLETED`, see below |
+| **Active** | Live; shows the next run and last send. While its segment is turned off or deleted, each send is skipped, and a skipped last send leaves it **Completed**, see below |
 | **Paused** | The app was uninstalled; resumes if it is reinstalled within 90 days |
 | **Completed** | All sends done: a one-time reminder sent, or the stop rule was reached |
 | **Cancelled** | Stopped for good with `deactivate_reminder` |

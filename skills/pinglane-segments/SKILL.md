@@ -156,8 +156,9 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   lists can be shorter. A scheduled or sending campaign that comes due (or is still
   sending) while its segment is inactive or deleted is **cancelled**, not delayed; one
   that is mid-send stops part-way. An active reminder **skips** each send that comes
-  due then: it stays active and sends again at its next run once the segment is on
-  again or the reminder uses another segment, but skipped sends are not sent later. A
+  due then: it stays active (or completed, if that skipped send was its last) and sends
+  again at its next run once the segment is on again or the reminder uses another
+  segment, but skipped sends are not sent later. A
   draft cannot send while its segment is off or deleted. Turning the segment back on
   before anything is due avoids all of this; turning it on later does not bring back a
   cancelled campaign. Warn the owner, and move draft and scheduled campaigns and draft
