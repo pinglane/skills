@@ -156,10 +156,11 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   lists can be shorter. A scheduled or sending campaign that comes due (or is still
   sending) while its segment is inactive or deleted is **cancelled**, not delayed; one
   that is mid-send stops part-way. An active reminder that comes due then **stops for
-  good** and has to be created again. A draft needs another segment before it can send.
-  Turning the segment back on later does not undo this. Warn the owner, and move draft
-  and scheduled campaigns and draft and active reminders to another segment first, let a
-  sending campaign finish, or turn the segment back on before any of them is due.
+  good** and has to be created again. A draft cannot send while its segment is off or
+  deleted. Turning the segment back on before anything is due avoids all of this;
+  turning it on later does not bring back a cancelled campaign or a stopped reminder.
+  Warn the owner, and move draft and scheduled campaigns and draft and active reminders
+  to another segment first, or let a sending campaign finish.
 - `set_segment_status` to `INACTIVE` has no confirm step: its warning comes back after
   the segment is already off. Check usage and get the owner's yes before calling it.
 - Resending a campaign whose segment was deleted or turned off sends it to every

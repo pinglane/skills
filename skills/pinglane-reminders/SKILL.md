@@ -77,7 +77,7 @@ of the `schedule` field:
 | Status | Meaning |
 | --- | --- |
 | **Draft** | Saved, nothing sends |
-| **Active** | Live; shows the next run and last send |
+| **Active** | Live; shows the next run and last send (unless its segment was turned off or deleted, see below) |
 | **Paused** | The app was uninstalled; resumes if it is reinstalled within 90 days |
 | **Completed** | All sends done: a one-time reminder sent, or the stop rule was reached |
 | **Cancelled** | Stopped for good with `deactivate_reminder` |
@@ -104,7 +104,10 @@ of the `schedule` field:
 - If the target segment is turned off or deleted when a send is due, the reminder stops
   for good, even though it still shows as `ACTIVE`. Choosing a new segment or turning the
   segment back on does not start it again: create a new reminder and deactivate the old
-  one. Check with `get_segment_usage` before turning off or deleting a segment.
+  one. Check with `get_segment_usage` before turning off or deleting a segment. To check
+  an `ACTIVE` reminder, look at its segment with `get_segment`: if the segment is off or
+  deleted and Sent has stopped rising, the reminder has stopped. `get_segment_usage` no
+  longer lists it.
 - Results (Sent, Views, Clicks, View Rate, CTR, Orders, Attributed Revenue) add up across
   every send of the reminder. Read them with `list_reminders`; `get_reminder` has no
   results.
