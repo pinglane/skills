@@ -102,8 +102,9 @@ of the `schedule` field:
 - If the monthly limit is reached when a send is due, that one is skipped, not sent late.
   A skipped send still counts toward `max_occurrences`.
 - If the target segment is turned off or deleted when a send is due, the reminder stops
-  sending. If it does not start again after a new segment is chosen, create a new
-  reminder and deactivate the old one.
+  for good, even though it still shows as `ACTIVE`. Choosing a new segment or turning the
+  segment back on does not start it again: create a new reminder and deactivate the old
+  one. Check with `get_segment_usage` before turning off or deleting a segment.
 - Results (Sent, Views, Clicks, View Rate, CTR, Orders, Attributed Revenue) add up across
   every send of the reminder. Read them with `list_reminders`; `get_reminder` has no
   results.

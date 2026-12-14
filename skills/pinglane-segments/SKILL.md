@@ -148,17 +148,23 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   back on. Nothing is deleted. Asking for the status it already has returns an error, so
   check it with `get_segment` first.
 - `delete_segment` removes it for good. The first call returns a summary naming the
-  segment and the campaigns and reminders that still send to it; show it to the owner
-  and call again with `confirm: true` after they say yes.
+  segment, how many campaigns and reminders still use it, and the first few of them;
+  show it to the owner and call again with `confirm: true` after they say yes.
 - **Before you turn off or delete a segment,** call `get_segment_usage`. It lists the
   draft, scheduled and sending campaigns and the active, paused and draft reminders that
-  use the segment. A scheduled campaign that comes due while its segment is inactive or
-  deleted is **cancelled**, not delayed. An active reminder that comes due then **stops
-  for good** and has to be created again. A draft needs another segment before it can
-  send. Turning the segment back on later does not undo this, so warn the owner, and
-  move those campaigns and reminders to another segment first, or turn the segment back
-  on before any of them is due.
-- `set_segment_status` to `INACTIVE` also returns a warning naming what stops sending.
+  use the segment; `campaign_total` and `reminder_total` are the full counts, and the
+  lists can be shorter. A scheduled or sending campaign that comes due (or is still
+  sending) while its segment is inactive or deleted is **cancelled**, not delayed; one
+  that is mid-send stops part-way. An active reminder that comes due then **stops for
+  good** and has to be created again. A draft needs another segment before it can send.
+  Turning the segment back on later does not undo this. Warn the owner, and move draft
+  and scheduled campaigns and draft and active reminders to another segment first, let a
+  sending campaign finish, or turn the segment back on before any of them is due.
+- `set_segment_status` to `INACTIVE` has no confirm step: its warning comes back after
+  the segment is already off. Check usage and get the owner's yes before calling it.
+- Resending a campaign whose segment was deleted or turned off sends it to every
+  subscriber, and sent campaigns are not listed by `get_segment_usage`. See the campaigns
+  skill before resending.
 
 ## Learn more
 
