@@ -27,6 +27,7 @@ default currency (`get_store`); PingLane does not convert currencies.
 | How is web push doing overall (campaigns, reminders, automations and Shopify Flow together), in total or per day/week/month/quarter? | `get_campaign_report` (`group_by` needs `start_date` and `end_date`) |
 | How did one campaign do? | `get_campaign` or `list_campaigns` |
 | How did one reminder or automation do? | `list_reminders`, `list_automations`. `get_reminder` and `get_automation` show settings and messages, not results |
+| How did a 1-to-1 Push do? | No tool. The owner sees it in the dashboard under **Web Push → 1-to-1 Push** |
 | How did segment targeting do? | `get_segment` shows results of campaigns sent to it |
 | How did Shopify Flow messages do? | `get_shopify_flow` |
 | How many subscribers now? | `get_subscriber_count` |
