@@ -51,6 +51,17 @@ before you install, send yourself one from the
 Then ask something like "Show me my PingLane campaigns". Your browser opens so you can
 sign in to PingLane and approve the connection.
 
+### Codex
+
+Run these in your terminal. The last one opens your browser so you can sign in to
+PingLane and approve the connection.
+
+```
+codex plugin marketplace add pinglane/skills
+codex plugin add pinglane@pinglane
+codex mcp login pinglane
+```
+
 ### Other assistants
 
 Add the PingLane MCP server to your assistant with this address, and sign in when asked:
@@ -69,6 +80,13 @@ skills can use them too.
 ```
 /plugin uninstall pinglane@pinglane
 /plugin marketplace remove pinglane
+```
+
+### Codex
+
+```
+codex plugin remove pinglane@pinglane
+codex plugin marketplace remove pinglane
 ```
 
 ### Other assistants
