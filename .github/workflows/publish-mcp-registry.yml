@@ -73,5 +73,6 @@ jobs:
       - name: Sign in with GitHub
         run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
 
+      # --skip-existing: running this again after a successful publish passes instead of failing.
       - name: Publish
-        run: '"$RUNNER_TEMP/mcp-publisher" publish'
+        run: '"$RUNNER_TEMP/mcp-publisher" publish --skip-existing'
