@@ -1,6 +1,6 @@
 ---
 name: pinglane-notification-copy
-description: Write PingLane web push notifications that shoppers read and click - title, message, landing URL, icon, image, action buttons, discount code, personalization variables, expiration and require interaction. Use when drafting or editing the content of a PingLane campaign, reminder or automation message, or when the store owner asks for notification ideas, copy, emoji, or why a notification looks cut off.
+description: Write PingLane web push notifications that shoppers read and click - title, message, landing URL, icon, image, action buttons, discount code, personalization variables, expiration and require interaction. Use when drafting or editing the content of a PingLane campaign, 1-to-1 Push, reminder or automation message, or when the store owner asks for notification ideas, copy, emoji, or why a notification looks cut off.
 ---
 
 # Writing PingLane notifications
@@ -10,7 +10,8 @@ messages from every other site and app. Shoppers glance at it for about a second
 field below exists to make that second count.
 
 Use this skill for the content of any PingLane message: campaigns
-(`create_campaign`, `update_campaign`), reminders (`create_reminder`, `update_reminder`)
+(`create_campaign`, `update_campaign`), 1-to-1 Pushes (`send_to_customer`), reminders
+(`create_reminder`, `update_reminder`)
 and automation steps (`update_automation_message`).
 
 ## Voice
@@ -35,7 +36,7 @@ Write like PingLane: a helpful shop neighbour who knows the product well.
 | **Action buttons** | Optional, up to 2 in `action_buttons`, each `{ "title", "url" }`: title up to 64 characters, `https://` URL | Labels of 12 to 15 characters: "Shop Now", "View Cart", "Claim 20%". |
 | **Discount code** | Optional, an active Shopify discount code | Say the offer in the text too: "15% off, applied at checkout". |
 | **Expiration** | 5 minutes to 7 days | As long as the message stays true. See below. |
-| **Require interaction** | On or off. The tools set it on campaigns only (`require_interaction`, on by default); reminders and automation messages keep it on | On for carts, restocks, price drops and big sales; off for gentle news. |
+| **Require interaction** | On or off. The tools set it on campaigns and 1-to-1 Pushes only (`require_interaction`, on by default); reminders and automation messages keep it on | On for carts, restocks, price drops and big sales; off for gentle news. |
 
 Phones and computers cut text with `…` around 35 to 45 title characters and 45 to 140
 message characters, depending on the device. PingLane never shortens text; the device
@@ -96,7 +97,8 @@ Variables are filled for each shopper at send time.
 | `{{ cart_url }}` | Browse Reminder, Cart Recovery |
 | `{{ checkout_url }}` | Cart Recovery |
 
-- Campaigns, reminders and Welcome Notifications have **no product or cart variables**:
+- Campaigns, 1-to-1 Pushes, reminders and Welcome Notifications have **no product or cart
+  variables**:
   they are not tied to one product view.
 - Most shoppers are not signed in when they subscribe, so names are often missing.
   Always give names a fallback: `{{ first_name | default: 'there' }}`, and read the
@@ -117,7 +119,7 @@ The message tools do not set expiration or UTM tracking tags:
   no UTM tags. If the owner wants UTM tags, add them to the landing URL yourself, or the
   owner sets them in the dashboard editor. They can change the expiration there too.
 - **Editing a message** keeps the expiration and UTM tags it already has.
-- **Automation and Shopify Flow messages** always use the store settings from
+- **1-to-1 Pushes, automation and Shopify Flow messages** always use the store settings from
   **Settings → Web Push**. `get_web_push_settings` shows the store's UTM tags and
   `update_web_push_settings` changes them. Only the owner can change the store's default
   expiration, in the dashboard.
@@ -142,7 +144,8 @@ this table.
 5. Variables are allowed for this message type and have fallbacks.
 6. Time words are real clock times ("ends at 18:00"), not "ends in 1 hour".
 
-Before a campaign is scheduled or sent, or a reminder is made active, show the owner the
+Before a campaign is scheduled or sent, a 1-to-1 Push is sent, or a reminder is made
+active, show the owner the
 title, message, link and send time, and wait for a clear yes. An automation message edit
 saves straight away: read the new text back to the owner.
 

@@ -10,6 +10,7 @@ This plugin connects your AI assistant to your PingLane store and teaches it how
 PingLane works, so it can help you:
 
 - write and send **campaigns** to all subscribers or one segment,
+- send a **1-to-1 Push** to one customer, such as "Your size is back",
 - build **segments** from real subscriber data,
 - tune **automations**: Welcome, Browse Reminder, Cart Recovery, Price Drop and Back in Stock,
 - schedule one-time or repeating **reminders**,
@@ -19,9 +20,10 @@ PingLane works, so it can help you:
 - show how a notification looks in **each browser**, on computers and phones,
 - read **reports**: Sent, Views, Clicks, View Rate, CTR, Orders and Attributed Revenue.
 
-Before your assistant sends a campaign to shoppers right away, or sends one again, it
-shows you the notification and waits for your yes. Before it deletes a campaign, segment, reminder or
-prompt, it names what will be deleted and waits for your yes too. Other changes, such as
+Before your assistant sends a campaign to shoppers right away, sends one again, or sends
+a notification to one customer, it shows you the notification and waits for your yes.
+Before it deletes a campaign, segment, reminder or prompt, it names what will be deleted
+and waits for your yes too. Other changes, such as
 saving a draft or editing a prompt, happen straight away, and your assistant tells you
 what changed.
 
@@ -29,8 +31,8 @@ what changed.
 
 | Part | What it does |
 | --- | --- |
-| PingLane MCP server | Tools that read and change your store's campaigns, segments, automations, reminders, opt-in prompts and reports. You sign in to PingLane and approve the connection. |
-| Skills | Guides your assistant reads when a task needs them: writing notifications, campaigns, segments, automations, reminders, opt-in prompts, store buttons, notification previews and reports. |
+| PingLane MCP server | Tools that read and change your store's campaigns, 1-to-1 Pushes, segments, automations, reminders, opt-in prompts and reports. You sign in to PingLane and approve the connection. |
+| Skills | Guides your assistant reads when a task needs them: writing notifications, campaigns, 1-to-1 Push, segments, automations, reminders, opt-in prompts, store buttons, notification previews and reports. |
 
 ## Install
 
@@ -85,7 +87,8 @@ active until you revoke it. In the PingLane dashboard, open
 - You choose read-only or read-and-write access when you approve the connection.
 - See and revoke every connection in the PingLane dashboard under
   **Account menu → AI agents (MCP)**.
-- Tools never return shoppers' personal details. Reports are counts only.
+- Tools never return shoppers' personal details. Reports are counts only. To send a 1-to-1
+  Push, you give your assistant the customer's email or Shopify customer ID.
 - Billing and plan changes stay in the PingLane dashboard.
 - [Privacy policy](https://pinglane.com/legal/privacy-policy/)
 

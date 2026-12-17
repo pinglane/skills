@@ -1,6 +1,6 @@
 ---
 name: pinglane-campaigns
-description: Plan, create, schedule, send, resend, cancel and review PingLane campaigns - one-time web push notifications to all subscribers or one segment. Use when the store owner wants to announce a sale, launch or news, send a push notification now or at a set time, check scheduled or sent campaigns, or decide between a campaign, a reminder and an automation.
+description: Plan, create, schedule, send, resend, cancel and review PingLane campaigns - one-time web push notifications to all subscribers or one segment. Use when the store owner wants to announce a sale, launch or news, send a push notification now or at a set time, check scheduled or sent campaigns, or decide between a campaign, a reminder and an automation. Not for writing to one customer - use pinglane-one-to-one-push.
 ---
 
 # PingLane campaigns
@@ -9,14 +9,15 @@ A campaign is a **one-time send**: one notification to every active subscriber, 
 one segment, either now or at a scheduled time. Write the content with the
 `pinglane-notification-copy` skill.
 
-## Campaign, reminder or automation?
+## Campaign, 1-to-1 Push, reminder or automation?
 
 | The owner wants to… | Use |
 | --- | --- |
 | Announce a sale, launch or store news once | **Campaign** (this skill) |
+| Write to one customer, such as "Your size is back" | **1-to-1 Push** (`pinglane-one-to-one-push`) |
 | Send the same message on a calendar: every Friday, the 1st of each month | **Reminder** (`pinglane-reminders`) |
 | Message shoppers after they subscribe, view a product, leave a cart, or ask for a price drop or restock | **Automation** (`pinglane-automations`) |
-| Notify a customer about an order, shipment or refund | Shopify Flow, set up in Shopify (`get_shopify_flow` shows its results) |
+| Notify every customer automatically about their order, shipment or refund | Shopify Flow, set up in Shopify (`get_shopify_flow` shows its results) |
 
 ## Create a campaign step by step
 
