@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.pinglane/mcp",
+  "name": "com.pinglane/mcp",
   "title": "PingLane",
   "description": "Web push notifications for Shopify stores: campaigns, reminders, segments and reports.",
   "version": "0.2.1",

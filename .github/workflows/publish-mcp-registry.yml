@@ -44,12 +44,10 @@ jobs:
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # Waits here for a maintainer's approval.
+    # Waits here for a maintainer's approval. The signing key is available only after it.
     environment: mcp-registry
     permissions:
       contents: read
-      # Lets this job sign in to the registry with GitHub, so no key is stored.
-      id-token: write
     env:
       PUBLISHER_VERSION: v1.8.34
       # From the release's checksums file. Change it together with PUBLISHER_VERSION.
@@ -70,8 +68,11 @@ jobs:
       - name: Validate server.json
         run: '"$RUNNER_TEMP/mcp-publisher" validate'
 
-      - name: Sign in with GitHub
-        run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
+      # Proves we own pinglane.com: the matching public key is in its DNS records.
+      - name: Sign in as pinglane.com
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: '"$RUNNER_TEMP/mcp-publisher" login dns --domain pinglane.com'
 
       # --skip-existing: running this again after a successful publish passes instead of failing.
       - name: Publish
