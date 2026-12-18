@@ -1,5 +1,6 @@
 {
   "name": "pinglane",
+  "displayName": "PingLane",
   "version": "0.2.1",
   "description": "Run web push notifications for your Shopify store from your AI assistant. Connects to PingLane to create campaigns, reminders and segments, send a notification to one customer, tune automations, and read results, with skills that write notifications in a clear, honest voice.",
   "author": {
@@ -18,5 +19,8 @@
     "marketing",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://pinglane.com/legal/privacy-policy/"
+  "documentationUrl": "https://docs.pinglane.com/ai-agents/overview/",
+  "supportUrl": "https://pinglane.com/contact/",
+  "privacyPolicyUrl": "https://pinglane.com/legal/privacy-policy/",
+  "termsOfServiceUrl": "https://pinglane.com/legal/terms-and-conditions/"
 }
