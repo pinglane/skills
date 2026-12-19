@@ -73,7 +73,7 @@ and no action buttons.
 | Opened | The store icon shown large, with the action buttons and **Settings** stacked below |
 
 **Firefox on macOS:** the same four states, with the Firefox logo instead of the Chrome
-logo, and "via" before the domain. Its **Options** menu holds only the action buttons.
+logo, "via" before the domain, and no **Settings** button.
 
 **Safari on macOS:** Safari logo, title, "from" the domain and up to three lines of
 message. No store icon, no large image, no action buttons. With the mouse over it, a close
