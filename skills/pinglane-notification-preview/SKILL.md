@@ -1,41 +1,34 @@
 ---
 name: pinglane-notification-preview
-description: Show a Shopify store owner roughly how a PingLane push notification looks to shoppers in each browser and state - Chrome, Firefox and Safari on Windows and macOS, Chrome on Android, and iPhone or iPad - using sample pictures, and say what each browser shows or hides (large image, action buttons, how many lines of text). Use when the owner asks for a preview of a notification, asks how it looks on a phone, Mac or Windows, asks why the image or buttons do not show, or wants text that fits every browser.
+description: Show a Shopify store owner roughly how a PingLane push notification looks to shoppers in each browser and state - Chrome, Firefox and Safari on Windows and macOS, Chrome on Android, and iPhone or iPad - described in plain words, with what each browser shows or hides (large image, action buttons, how many lines of text). Use when the owner asks for a preview of a notification, asks how it looks on a phone, Mac or Windows, asks why the image or buttons do not show, or wants text that fits every browser.
 ---
 
 # Show how a notification looks
 
 Each browser draws a push notification its own way. The same notification can show a
 large image on Windows and Android but not on a Mac, and buttons may sit behind an
-**Options** menu. Use the sample pictures below to show the owner roughly what shoppers
-will see, then explain the differences in plain words.
+**Options** menu. Use the descriptions below to tell the owner roughly what shoppers will
+see, and explain the differences in plain words.
 
-The pictures use example store data (the store **Northwind** and its **Hamilton Jacket**
-sale), not the owner's notification. They are close to the real look, but the real look
-also depends on the browser version and the shopper's device settings.
+The descriptions are close to the real look, but it also depends on the browser version
+and the shopper's device settings.
 
 ## How to answer a preview request
 
 1. Get the notification first: `get_campaign`, `get_reminder` or `get_automation`, or the
    draft you are writing together. Note its title, message, icon, large image and action
    buttons.
-2. Pick the pictures that match the owner's question. If they did not name a device,
-   show Chrome on Windows and Chrome on Android first: they show the most (the large
-   image and the action buttons). Then add a Mac picture, which shows the least.
-3. Give the picture links, and say what changes with their own content: "Your title
-   'X' goes where 'Hamilton Jacket is 20% off' is."
+2. Pick the browsers that match the owner's question. If they did not name a device,
+   describe Chrome on Windows and Chrome on Android first: they show the most (the large
+   image and the action buttons). Then add a Mac, which shows the least.
+3. Describe it with their own title, message and buttons, in the order the shopper sees
+   them. Say that it is a description, not an exact preview.
 4. Say what each browser leaves out (see the table below), so nothing surprises them.
 5. For an exact preview with their own text and images, send them to the notification
    editor in the PingLane app: its **Notification Preview** card shows each browser, and
    **Test Notification** sends the real notification to their own browser.
 6. To see a real notification on their own device without opening the app, point them to
    the PingLane playground (see below).
-
-If you can open images, open the picture to see it yourself. If you cannot, use the
-written description under each link; it says everything the picture shows.
-
-The full list, with the same descriptions, is also at
-https://pinglane.com/agents/notification-previews/index.json
 
 ## Try it in your own browser
 
@@ -57,63 +50,46 @@ check a title and message on their own phone. It does not save anything to their
 so the notification still has to be created in PingLane. Owners who do not have PingLane
 yet can install it from the Shopify App Store: https://apps.shopify.com/pinglane
 
-## The pictures
+## How it looks in each browser
 
 ### Computers
 
-**Chrome on Windows, with a large image**
-https://pinglane.com/agents/notification-previews/windows-chrome-with-image.png
-The large image fills the top (2:1), then the store icon, title, message and domain, then
-up to 2 action buttons side by side.
+**Chrome on Windows, with a large image:** the large image fills the top (2:1), then the
+store icon, title, message and domain, then up to 2 action buttons side by side.
 
-**Chrome on Windows, no large image**
-https://pinglane.com/agents/notification-previews/windows-chrome.png
-Store icon, title, message, domain and the action buttons.
+**Chrome on Windows, no large image:** store icon, title, message, domain and the action
+buttons.
 
-**Firefox on Windows**
-https://pinglane.com/agents/notification-previews/windows-firefox.png
-Title, store icon, message and "via" the domain. No large image and no action buttons.
+**Firefox on Windows:** title, store icon, message and "via" the domain. No large image
+and no action buttons.
 
 **Chrome on macOS** (four states)
 
-| State | Picture | What the shopper sees |
-| --- | --- | --- |
-| When it arrives | https://pinglane.com/agents/notification-previews/macos-chrome-arrival.png | Chrome logo, title, domain, two lines of message, store icon on the right |
-| Mouse over it | https://pinglane.com/agents/notification-previews/macos-chrome-hover.png | A close button at the top left; an arrow and an **Options** button replace the store icon |
-| Options menu open | https://pinglane.com/agents/notification-previews/macos-chrome-options-menu.png | A small menu with the action buttons and Chrome's own **Settings** |
-| Opened | https://pinglane.com/agents/notification-previews/macos-chrome-expanded.png | The store icon shown large, with the action buttons and **Settings** stacked below |
-
-**Firefox on macOS** (four states, like Chrome, with "via" before the domain)
-
-| State | Picture |
+| State | What the shopper sees |
 | --- | --- |
-| When it arrives | https://pinglane.com/agents/notification-previews/macos-firefox-arrival.png |
-| Mouse over it | https://pinglane.com/agents/notification-previews/macos-firefox-hover.png |
-| Options menu open | https://pinglane.com/agents/notification-previews/macos-firefox-options-menu.png |
-| Opened | https://pinglane.com/agents/notification-previews/macos-firefox-expanded.png |
+| When it arrives | Chrome logo, title, domain, two lines of message, store icon on the right |
+| Mouse over it | A close button at the top left; an arrow and an **Options** button replace the store icon |
+| Options menu open | A small menu with the action buttons and Chrome's own **Settings** |
+| Opened | The store icon shown large, with the action buttons and **Settings** stacked below |
 
-**Safari on macOS**
-https://pinglane.com/agents/notification-previews/macos-safari.png
-Safari logo, title, "from" the domain and up to three lines of message. No store icon,
-no large image, no action buttons. With the mouse over it, a close button appears:
-https://pinglane.com/agents/notification-previews/macos-safari-hover.png
+**Firefox on macOS:** the same four states as Chrome, with "via" before the domain.
+
+**Safari on macOS:** Safari logo, title, "from" the domain and up to three lines of
+message. No store icon, no large image, no action buttons. With the mouse over it, a close
+button appears.
 
 ### Phones and tablets
 
-**Chrome on Android, closed**
-https://pinglane.com/agents/notification-previews/android-chrome-collapsed.png
-Chrome logo, "Chrome • domain • now", the title, two lines of message, the store icon on
-the right and a row of action buttons. Chrome adds **Unsubscribe** itself.
+**Chrome on Android, closed:** Chrome logo, "Chrome • domain • now", the title, two lines
+of message, the store icon on the right and a row of action buttons. Chrome adds
+**Unsubscribe** itself.
 
-**Chrome on Android, opened**
-https://pinglane.com/agents/notification-previews/android-chrome-expanded.png
-When the shopper opens it with the arrow, the large image (2:1) shows under the message.
+**Chrome on Android, opened:** when the shopper opens it with the arrow, the large image
+(2:1) shows under the message.
 
-**iPhone and iPad (Safari or Chrome)**
-https://pinglane.com/agents/notification-previews/ios-safari.png
-The store icon, title, "from" the domain and up to three lines of message. No large image
-and no action buttons. Only shoppers who added the store to their Home Screen get
-notifications on iPhone and iPad.
+**iPhone and iPad (Safari or Chrome):** the store icon, title, "from" the domain and up to
+three lines of message. No large image and no action buttons. Only shoppers who added the
+store to their Home Screen get notifications on iPhone and iPad.
 
 ## What each browser shows
 
