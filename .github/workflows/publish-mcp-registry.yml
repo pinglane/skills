@@ -39,6 +39,16 @@ jobs:
             fi
           done
 
+      # Checked here, before a maintainer approves: a published version cannot be edited.
+      - name: Logo address is set
+        env:
+          ICON_URL: ${{ vars.MCP_REGISTRY_ICON_URL }}
+        run: |
+          if ! [[ "$ICON_URL" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "::error::Set the MCP_REGISTRY_ICON_URL repository variable to the https address of the logo."
+            exit 1
+          fi
+
   publish:
     name: Publish
     needs: check
@@ -71,10 +81,6 @@ jobs:
         env:
           ICON_URL: ${{ vars.MCP_REGISTRY_ICON_URL }}
         run: |
-          if [ -z "$ICON_URL" ]; then
-            echo "::error::Set the MCP_REGISTRY_ICON_URL repository variable, then run this job again."
-            exit 1
-          fi
           jq --arg src "$ICON_URL" \
             '.icons = [{src: $src, mimeType: "image/png", sizes: ["512x512"]}]' \
             server.json > "$RUNNER_TEMP/server.json"
