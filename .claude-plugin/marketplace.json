@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "pinglane",
-      "source": "./",
+      "source": "./plugins/pinglane",
       "description": "Run web push notifications for your Shopify store from your AI assistant. Connects to PingLane to create campaigns, reminders and segments, send a notification to one customer, tune automations, and read results, with skills that write notifications in a clear, honest voice."
     }
   ]

@@ -31,7 +31,7 @@ jobs:
       - name: Every version matches the tag
         run: |
           expected="${GITHUB_REF_NAME#v}"
-          for file in server.json .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
+          for file in server.json plugins/pinglane/.claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
             version="$(jq -r .version "$file")"
             if [ "$version" != "$expected" ]; then
               echo "::error file=$file::$file has version $version, but the tag is $GITHUB_REF_NAME."
@@ -75,8 +75,7 @@ jobs:
           echo "$PUBLISHER_SHA256  $archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
 
-      # The logo address is a repository variable, not text in this repo: plugin directories
-      # refuse a plugin that names an image file anywhere in its folder.
+      # The logo address is a repository variable, so it can change without a new commit.
       - name: Add the logo to server.json
         env:
           ICON_URL: ${{ vars.MCP_REGISTRY_ICON_URL }}
