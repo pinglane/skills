@@ -70,8 +70,8 @@ Add the PingLane MCP server to your assistant with this address, and sign in whe
 https://mcp.pinglane.com/mcp
 ```
 
-The skills in `skills/` follow the open Agent Skills format, so assistants that support
-skills can use them too.
+The skills in [`plugins/pinglane/skills/`](plugins/pinglane/skills) follow the open Agent
+Skills format, so assistants that support skills can use them too.
 
 ## Uninstall
 

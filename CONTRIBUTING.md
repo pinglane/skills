@@ -9,6 +9,12 @@ Found a bug, or a skill that gives poor advice? Please
 Never include tokens, passwords, store data or shopper details: this repository is
 public.
 
+## Where things are
+
+The plugin is in [`plugins/pinglane`](plugins/pinglane). AI assistants load only that
+folder, so it holds only what the plugin needs. Setup steps, release files and settings
+for other assistants stay outside it.
+
 ## Pull requests
 
 This repository is maintained by the PingLane team, and pull requests are limited to

@@ -31,7 +31,7 @@ jobs:
       - name: Every version matches the tag
         run: |
           expected="${GITHUB_REF_NAME#v}"
-          for file in server.json .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
+          for file in server.json plugins/pinglane/.claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json; do
             version="$(jq -r .version "$file")"
             if [ "$version" != "$expected" ]; then
               echo "::error file=$file::$file has version $version, but the tag is $GITHUB_REF_NAME."
