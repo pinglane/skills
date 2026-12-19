@@ -28,8 +28,8 @@ one segment, either now or at a scheduled time. Write the content with the
    `landing_url`, and optional `icon`, `image`, `action_buttons` and `discount_code`.
 4. **Check the plan has room.** For a large send, `get_plan_usage` shows notifications
    left this period. A campaign that runs out mid-send stops and shows **Cancelled**.
-   If the limit is too low, the owner can move to a bigger plan in **Pricing & Billing**
-   in the PingLane app (app.pinglane.com/billing). No tool can change the plan.
+   If the limit is too low, the owner can move to a bigger plan on the
+   [Pricing & Billing](https://app.pinglane.com/billing) page in the PingLane app. No tool can change the plan.
 5. **Before you schedule or send, show the owner the full notification** (title,
    message, link, audience, time in the store time zone) and wait for a clear yes.
    A draft needs no yes.
@@ -77,7 +77,7 @@ save a draft and let the owner review it in the dashboard.
 | **Scheduled** | Waiting for its time | `update_campaign`, `delete_campaign` |
 | **Sending** | Handing notifications to push services | `cancel_campaign` stops the rest |
 | **Sent** | Finished | Read results; `resend_campaign` sends it again |
-| **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or uninstalling the app. `list_campaigns` and `get_campaign` give the reason in `cancelled_reason` | `delete_campaign`, or create a new one |
+| **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or the app being removed from the store. `list_campaigns` and `get_campaign` give the reason in `cancelled_reason` | `delete_campaign`, or create a new one |
 
 `resend_campaign` creates a new campaign with the same content and sends it now to
 everyone who matches its audience at that moment. If its segment is no longer active, the

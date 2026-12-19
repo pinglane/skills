@@ -11,9 +11,9 @@ public.
 
 ## Where things are
 
-The plugin is in [`plugins/pinglane`](plugins/pinglane). AI assistants load only that
-folder, so it holds only what the plugin needs. Setup steps, release files and settings
-for other assistants stay outside it.
+The plugin is in [`plugins/pinglane`](plugins/pinglane). Plugin directories check
+and share only that folder, so it holds only what the plugin needs. Setup steps, release
+files and settings for other assistants stay outside it.
 
 ## Pull requests
 

@@ -27,7 +27,7 @@ The schedule goes in the tool's `schedule` field, in one of two shapes:
 
 | Setting | Choices |
 | --- | --- |
-| **Type** | `ONE_TIME` with `schedule.send_at`, or `RECURRING` with `recurrence` |
+| **Type** | `ONE_TIME` with `send_at` inside `schedule`, or `RECURRING` with `recurrence` |
 | **First send** | In the future, up to 1 year ahead |
 | **Frequency** | `DAILY`, `WEEKLY` (one or more `days_of_week`, 0 = Sunday to 6 = Saturday), `MONTHLY` (a `day_of_month` from 1 to 31, or `nth_weekday`, such as `{ "ordinal": 2, "weekday": "tuesday" }` for the 2nd Tuesday), `YEARLY` |
 | **Interval** | Every 1 to 365 days, weeks, months or years: `interval: 2` with `WEEKLY` is every two weeks |
@@ -78,7 +78,7 @@ of the `schedule` field:
 | --- | --- |
 | **Draft** | Saved, nothing sends |
 | **Active** | Live; shows the next run and last send. While its segment is turned off, each send is skipped, and a skipped last send leaves it **Completed**, see below |
-| **Paused** | The app was uninstalled; resumes if it is reinstalled within 90 days |
+| **Paused** | The app was removed from the store; resumes if it is added back within 90 days |
 | **Completed** | All sends done: a one-time reminder sent, or the stop rule was reached |
 | **Cancelled** | Stopped for good, with `deactivate_reminder` or because its segment was deleted (`cancelled_reason`: `SEGMENT_DELETED`) |
 

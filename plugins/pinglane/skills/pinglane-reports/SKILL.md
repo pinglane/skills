@@ -39,7 +39,7 @@ default currency (`get_store`); PingLane does not convert currencies.
 | What plans and prices are there? | `list_plans` (Free, Indie and Pro) |
 
 The plan tools only read. To upgrade, downgrade, cancel or renew the plan, the owner
-opens **Pricing & Billing** in the PingLane app (app.pinglane.com/billing). Send them
+opens [Pricing & Billing](https://app.pinglane.com/billing) in the PingLane app. Send them
 there too when a tool says the monthly limit is reached.
 
 All subscriber tools return **counts only**. No tool returns a shopper's personal details.

@@ -13,7 +13,8 @@ works. Ask it to:
 - send a **1-to-1 Push** to one customer,
 - build **segments** and tune **automations** such as Cart Recovery and Back in Stock,
 - schedule **reminders**,
-- change your **opt-in prompts** and store buttons,
+- change your **opt-in prompts**, and guide you through adding the store buttons to your
+  theme,
 - describe how a notification looks in each browser,
 - read **reports**: Views, Clicks, Orders and Attributed Revenue.
 
@@ -41,4 +42,4 @@ access.
 - [Privacy policy](https://pinglane.com/legal/privacy-policy/)
 
 Apache License 2.0. "PingLane" and the PingLane logo are trademarks of PingLane and are not
-covered by the license.
+covered by the license; see [NOTICE](NOTICE).
