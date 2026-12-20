@@ -28,7 +28,7 @@ The schedule goes in the tool's `schedule` field, in one of two shapes:
 | Setting | Choices |
 | --- | --- |
 | **Type** | `ONE_TIME` with `send_at` inside `schedule`, or `RECURRING` with `recurrence` |
-| **First send** | In the future, up to 1 year ahead |
+| **First send** | In the future when you set it, up to 1 year ahead |
 | **Frequency** | `DAILY`, `WEEKLY` (one or more `days_of_week`, 0 = Sunday to 6 = Saturday), `MONTHLY` (a `day_of_month` from 1 to 31, or `nth_weekday`, such as `{ "ordinal": 2, "weekday": "tuesday" }` for the 2nd Tuesday), `YEARLY` |
 | **Interval** | Every 1 to 365 days, weeks, months or years: `interval: 2` with `WEEKLY` is every two weeks |
 | **Stops** | `end_mode`: `NEVER`, `AFTER_OCCURRENCES` (with `max_occurrences`) or `ON_DATE` (with `end_at`, later than `start_at`) |
@@ -86,9 +86,14 @@ of the `schedule` field:
 
 - `update_reminder` edits a draft or active reminder. Only the fields you send change,
   and changes apply from the **next** send. `schedule` is replaced as a whole: get it
-  with `get_reminder` and send the full object. For a reminder whose first send has
-  already passed, send `schedule` again with a future `start_at` (or `send_at`) with any
-  edit, or the save is refused. An active reminder can't go back to draft. Cancelled and completed reminders can't be
+  with `get_reminder` and send the full object.
+- A running repeating reminder keeps its `start_at`, although it has passed. A new
+  `start_at` must be in the future. A draft whose first send has passed needs a new
+  future `start_at` (or `send_at`) with any edit.
+- The sends so far count toward `max_occurrences`. A number that is already reached, or
+  an `end_at` before the next send, is refused. While a send is due or running, the edit
+  is refused too: try again a few minutes later.
+- An active reminder can't go back to draft. Cancelled and completed reminders can't be
   edited; create a new one instead. Setting `segment_id` to null sends to every
   subscriber, and the reply warns about it: tell the owner.
 - `deactivate_reminder` stops an active reminder for good. It can't be turned back on;
