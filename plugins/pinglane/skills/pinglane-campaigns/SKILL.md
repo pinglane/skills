@@ -80,9 +80,11 @@ save a draft and let the owner review it in the dashboard.
 | **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or the app being removed from the store. `list_campaigns` and `get_campaign` give the reason in `cancelled_reason` | `delete_campaign`, or create a new one |
 
 `resend_campaign` creates a new campaign with the same content and sends it now to
-everyone who matches its audience at that moment. If its segment is no longer active, the
-resend goes to **every subscriber**; the confirmation summary says so, so read it to the
-owner. Ask first: it reaches real shoppers again and counts toward the plan.
+everyone who matches its audience at that moment. If its segment was turned off or deleted,
+the resend is **refused** and nothing is sent: ask the owner who should get it, then turn the
+segment back on (`set_segment_status`; a deleted one cannot come back) or create a new
+campaign with the same content. Never pick every subscriber for them. Ask first: it reaches
+real shoppers again and counts toward the plan.
 
 ## Limits that matter
 

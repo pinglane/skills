@@ -169,9 +169,8 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
   campaign finish.
 - `set_segment_status` to `INACTIVE` has no confirm step: its warning comes back after
   the segment is already off. Check usage and get the owner's yes before calling it.
-- Resending a campaign whose segment was deleted or turned off sends it to every
-  subscriber, and sent campaigns are not listed by `get_segment_usage`. See the campaigns
-  skill before resending.
+- A campaign whose segment was deleted or turned off cannot be resent, and sent
+  campaigns are not listed by `get_segment_usage`. See the campaigns skill before resending.
 
 ## Learn more
 
