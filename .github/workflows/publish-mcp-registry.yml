@@ -1,5 +1,5 @@
 # Publishes server.json to the official MCP Registry when a release tag is pushed.
-# A published version cannot be edited, so a maintainer approves each publish.
+# It publishes without an approval, and a published version cannot be edited: push the tag only when the release is ready.
 name: Publish to MCP Registry
 
 on:
@@ -39,7 +39,7 @@ jobs:
             fi
           done
 
-      # Checked here, before a maintainer approves: a published version cannot be edited.
+      # Checked here, before the publish job starts: a published version cannot be edited.
       - name: Logo address is set
         env:
           ICON_URL: ${{ vars.MCP_REGISTRY_ICON_URL }}
@@ -54,7 +54,7 @@ jobs:
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # Waits here for a maintainer's approval. The signing key is available only after it.
+    # Holds the signing key. Only a v* tag can use this environment.
     environment: mcp-registry
     permissions:
       contents: read
