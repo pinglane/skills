@@ -167,10 +167,13 @@ and desktop.
 
 Shoppers already subscribed in that browser, shoppers who turned notifications off,
 shoppers who recently dismissed or blocked (until the hide days pass), shoppers who
-reached the prompt's show count, visitors excluded by the prompt's rules, shoppers in
-private or Incognito windows, password-protected stores, and iPhone or iPad visitors
-outside a Home Screen web app. A store with no **active** prompt shows none: drafts and
-inactive prompts never show.
+reached the prompt's show count, visitors excluded by the prompt's rules,
+password-protected stores, and iPhone or iPad visitors outside a Home Screen web app. A
+store with no **active** prompt shows none: drafts and inactive prompts never show.
+
+Nobody can subscribe in a private or Incognito window. Some browsers show no prompt there.
+Chrome and Edge can still show it, but after **Allow** the browser refuses by itself. Ask
+the owner to test in a normal window.
 
 ## Learn more
 
