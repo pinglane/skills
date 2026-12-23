@@ -142,9 +142,11 @@ Go through these in order:
 4. **The Product alert button only:** the automation for the chosen size or color is
    off, the product uses a layout without the button, or this browser already holds 100
    open requests of that type.
-5. **The shopper's browser cannot get notifications:** private or Incognito windows, some
-   in-app browsers, and Safari on iPhone and iPad outside a Home Screen web app. Both
-   buttons hide themselves there.
+5. **The shopper's browser cannot get notifications:** some in-app browsers, and Safari on
+   iPhone and iPad outside a Home Screen web app. Both buttons hide themselves there.
+6. **The owner is testing in a private or Incognito window.** No browser can subscribe
+   there. Some hide the buttons. In Chrome and Edge the buttons show, but a click does not
+   subscribe: the browser refuses by itself. Ask the owner to test in a normal window.
 
 In the theme editor the Product alert button can hide again once PingLane loads, when
 the automation for that product is off. Turn the automation on before styling it.
