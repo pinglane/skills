@@ -20,32 +20,11 @@ A segment has **groups**, and each group has **conditions**:
 Example: Group 1 = "Country is India" OR "Country is Nepal". Group 2 = "Clicked at least
 once, less than 30 days ago". Result: recently active shoppers in India or Nepal.
 
-```json
-{
-  "operator": "AND",
-  "groups": [
-    {
-      "id": "g1",
-      "operator": "OR",
-      "conditions": [
-        { "category": "property", "type": "country", "operator": "is", "values": ["India", "Nepal"] }
-      ]
-    },
-    {
-      "id": "g2",
-      "operator": "OR",
-      "conditions": [
-        {
-          "category": "action",
-          "type": "clicked",
-          "frequency": { "operator": "at_least_once" },
-          "time": { "operator": "less_than", "amount": 30, "unit": "days" }
-        }
-      ]
-    }
-  ]
-}
-```
+Send the rules as one object: `operator` is `AND`, and `groups` is the list of groups. For
+this example, the two groups are:
+
+- Group 1: `{ "id": "g1", "operator": "OR", "conditions": [{ "category": "property", "type": "country", "operator": "is", "values": ["India", "Nepal"] }] }`
+- Group 2: `{ "id": "g2", "operator": "OR", "conditions": [{ "category": "action", "type": "clicked", "frequency": { "operator": "at_least_once" }, "time": { "operator": "less_than", "amount": 30, "unit": "days" } }] }`
 
 ## Conditions
 
@@ -174,4 +153,4 @@ Write dates in time filters as store time with no offset, such as `2026-12-20T10
 
 ## Learn more
 
-- [Segments](https://docs.pinglane.com/segments/overview.md)
+The PingLane help center has more on this page: **Segments**.

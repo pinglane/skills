@@ -89,9 +89,9 @@ Screen and allowed notifications there.
 
 ## Example
 
-Owner: "Tell maya@example.com her Oslo Boots are back in size 38."
+Owner: "Tell Maya her Oslo Boots are back in size 38," and gives you her email address.
 
-1. `check_customer_devices` → one mobile device.
+1. `check_customer_devices` with that email → one mobile device.
 2. Draft: title "Your size is back", message "The Oslo Boots are in stock again in size 38.",
    link to the boots.
 3. `send_to_customer` without `confirm` → show the summary and ask.
@@ -99,6 +99,5 @@ Owner: "Tell maya@example.com her Oslo Boots are back in size 38."
 
 ## Learn more
 
-- [1-to-1 Push](https://docs.pinglane.com/campaigns/one-to-one-push.md)
-- [Linking shoppers to customers](https://docs.pinglane.com/customers/customer-linking.md)
-- [Shopify Flow](https://docs.pinglane.com/integrations/shopify-flow.md)
+The PingLane help center has more on these pages: **1-to-1 Push**, **Linking shoppers to
+customers** and **Shopify Flow**.

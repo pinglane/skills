@@ -159,7 +159,5 @@ the automation for that product is off. Turn the automation on before styling it
 
 ## Learn more
 
-- [Subscribe button](https://docs.pinglane.com/web-push/opt-in-prompts/subscribe-button.md)
-- [Price Drop and Back in Stock](https://docs.pinglane.com/automations/price-drop-and-back-in-stock.md)
-- [iPhone and iPad](https://docs.pinglane.com/web-push/opt-in-prompts/iphone-and-ipad.md)
-- [JavaScript SDK](https://docs.pinglane.com/developers/javascript-sdk.md)
+The PingLane help center has more on these pages: **Subscribe button**, **Price Drop and
+Back in Stock**, **iPhone and iPad** and **JavaScript SDK**.

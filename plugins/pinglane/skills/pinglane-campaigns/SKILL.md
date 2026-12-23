@@ -29,7 +29,7 @@ one segment, either now or at a scheduled time. Write the content with the
 4. **Check the plan has room.** For a large send, `get_plan_usage` shows notifications
    left this period. A campaign that runs out mid-send stops and shows **Cancelled**.
    If the limit is too low, the owner can move to a bigger plan on the
-   [Pricing & Billing](https://app.pinglane.com/billing) page in the PingLane app. No tool can change the plan.
+   **Pricing & Billing** page in the PingLane app. No tool can change the plan.
 5. **Before you schedule or send, show the owner the full notification** (title,
    message, link, audience, time in the store time zone) and wait for a clear yes.
    A draft needs no yes.
@@ -104,6 +104,5 @@ and orders count for 7 days after a click. Judge a campaign after a week. See
 
 ## Learn more
 
-- [Create a campaign](https://docs.pinglane.com/campaigns/create-a-campaign.md)
-- [Delivery timing](https://docs.pinglane.com/web-push/delivery-timing.md)
-- [Limits](https://docs.pinglane.com/reference/limits.md)
+The PingLane help center has more on these pages: **Create a campaign**, **Delivery
+timing** and **Limits**.
