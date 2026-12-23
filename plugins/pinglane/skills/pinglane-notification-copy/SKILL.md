@@ -30,10 +30,10 @@ Write like PingLane: a helpful shop neighbour who knows the product well.
 | --- | --- | --- |
 | **Title** | Required, up to 176 characters | Under 40 characters. Put the key detail first. |
 | **Message** | Required, up to 280 characters | Under 100 characters. One idea. |
-| **Landing URL** | Required, `https://` only, up to 512 characters, at most one variable | The exact page the title promises: the product or collection, not the home page. |
-| **Icon** | Optional, square (1:1). In the tools, an `https://` image link | The store logo, 256 × 256 px or larger, on a solid background. Safari shows the site icon instead. |
-| **Image** | Optional, any ratio, shown as a 2:1 banner. In the tools, an `https://` image link | 1440 × 720 px. Only Chrome-family browsers on Windows and Android show it. |
-| **Action buttons** | Optional, up to 2 in `action_buttons`, each `{ "title", "url" }`: title up to 64 characters, `https://` URL | Labels of 12 to 15 characters: "Shop Now", "View Cart", "Claim 20%". |
+| **Landing URL** | Required, must start with `https`, up to 512 characters, at most one variable | The exact page the title promises: the product or collection, not the home page. |
+| **Icon** | Optional, square (1:1). In the tools, an `https` image link | The store logo, 256 × 256 px or larger, on a solid background. Safari shows the site icon instead. |
+| **Image** | Optional, any ratio, shown as a 2:1 banner. In the tools, an `https` image link | 1440 × 720 px. Only Chrome-family browsers on Windows and Android show it. |
+| **Action buttons** | Optional, up to 2 in `action_buttons`, each `{ "title", "url" }`: title up to 64 characters, `https` URL | Labels of 12 to 15 characters: "Shop Now", "View Cart", "Claim 20%". |
 | **Discount code** | Optional, an active Shopify discount code | Say the offer in the text too: "15% off, applied at checkout". |
 | **Expiration** | 5 minutes to 7 days | As long as the message stays true. See below. |
 | **Require interaction** | On or off. The tools set it on campaigns and 1-to-1 Pushes only (`require_interaction`, on by default); reminders and automation messages keep it on | On for carts, restocks, price drops and big sales; off for gentle news. |
@@ -60,7 +60,7 @@ does. That is why the first words matter most.
 - To reuse an image the owner already uploaded, call `list_images` and use its `url`.
   For a product photo, `search_products` returns product images and each product's
   storefront `url` for the landing URL. It lists only products shoppers can open; never
-  link one whose `url` is null. Any public `https://`
+  link one whose `url` is null. Any public `https`
   image link works too. PingLane does not check the link, so make sure it opens an image.
   Images can't be uploaded through these tools; the owner uploads new ones in the
   dashboard (PNG, JPEG, WebP, GIF or AVIF, up to 3 MB).
@@ -151,8 +151,5 @@ saves straight away: read the new text back to the owner.
 
 ## Learn more
 
-- [Notification fields](https://docs.pinglane.com/web-push/fields/overview.md)
-- [Title and message](https://docs.pinglane.com/web-push/fields/title-and-message.md)
-- [Personalization](https://docs.pinglane.com/automations/personalization.md)
-- [Discount codes](https://docs.pinglane.com/campaigns/discount-codes.md)
-- [Browser support](https://docs.pinglane.com/web-push/browser-support.md)
+The PingLane help center has more on these pages: **Notification fields**, **Title and
+message**, **Personalization**, **Discount codes** and **Browser support**.

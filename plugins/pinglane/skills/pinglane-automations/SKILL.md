@@ -146,9 +146,6 @@ always Completed plus Exited.
 
 ## Learn more
 
-- [Automations](https://docs.pinglane.com/automations/overview.md)
-- [Automation settings](https://docs.pinglane.com/automations/settings.md)
-- [Cart Recovery](https://docs.pinglane.com/automations/cart-recovery.md)
-- [Browse Reminder](https://docs.pinglane.com/automations/browse-reminder.md)
-- [Price Drop and Back in Stock](https://docs.pinglane.com/automations/price-drop-and-back-in-stock.md)
-- [Automation did not send](https://docs.pinglane.com/troubleshooting/automation-did-not-send.md)
+The PingLane help center has more on these pages: **Automations**, **Automation
+settings**, **Cart Recovery**, **Browse Reminder**, **Price Drop and Back in Stock** and
+**Automation did not send**.

@@ -72,8 +72,8 @@ How to work:
 
 ## Why there are two steps
 
-Browsers let a site show their **native prompt** ("yourstore.com wants to show
-notifications") until the shopper answers. If the shopper clicks **Block**, the browser
+Browsers let a site show their **native prompt** (the store's web address
+"wants to show notifications") until the shopper answers. If the shopper clicks **Block**, the browser
 never lets the store ask again. Only the shopper can undo that, in browser settings.
 
 So PingLane shows its own **opt-in prompt** first, in the store's colors and words.
@@ -174,9 +174,6 @@ inactive prompts never show.
 
 ## Learn more
 
-- [Opt-in prompts](https://docs.pinglane.com/web-push/opt-in-prompts/overview.md)
-- [Targeting and timing](https://docs.pinglane.com/web-push/opt-in-prompts/targeting-and-timing.md)
-- [Blocked shoppers](https://docs.pinglane.com/web-push/opt-in-prompts/resubscribe-prompt.md)
-- [Subscribe button](https://docs.pinglane.com/web-push/opt-in-prompts/subscribe-button.md)
-- [iPhone and iPad](https://docs.pinglane.com/web-push/opt-in-prompts/iphone-and-ipad.md)
-- [Prompt not showing](https://docs.pinglane.com/web-push/troubleshooting/prompt-not-showing.md)
+The PingLane help center has more on these pages: **Opt-in prompts**, **Targeting and
+timing**, **Blocked shoppers**, **Subscribe button**, **iPhone and iPad** and **Prompt
+not showing**.

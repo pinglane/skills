@@ -17,13 +17,8 @@ Write the content with `pinglane-notification-copy`.
 
 The schedule goes in the tool's `schedule` field, in one of two shapes:
 
-```json
-{ "type": "ONE_TIME", "schedule": { "send_at": "2026-12-20T10:00" } }
-```
-
-```json
-{ "type": "RECURRING", "recurrence": { "frequency": "WEEKLY", "interval": 1, "days_of_week": [5], "start_at": "2026-12-18T09:00", "end_mode": "NEVER" } }
-```
+- Once: `{ "type": "ONE_TIME", "schedule": { "send_at": "2026-12-20T10:00" } }`
+- Repeating: `{ "type": "RECURRING", "recurrence": { "frequency": "WEEKLY", "interval": 1, "days_of_week": [5], "start_at": "2026-12-18T09:00", "end_mode": "NEVER" } }`
 
 | Setting | Choices |
 | --- | --- |
@@ -43,21 +38,8 @@ The schedule goes in the tool's `schedule` field, in one of two shapes:
 The first send happens exactly at `start_at`, so pick a `start_at` that falls on one of
 the chosen days.
 
-Example: every Friday at 09:00, starting next Friday, never stopping. This is the value
-of the `schedule` field:
-
-```json
-{
-  "type": "RECURRING",
-  "recurrence": {
-    "frequency": "WEEKLY",
-    "interval": 1,
-    "days_of_week": [5],
-    "start_at": "2026-12-18T09:00",
-    "end_mode": "NEVER"
-  }
-}
-```
+The repeating example above means every Friday at 09:00, starting on Friday 18 December
+2026 and never stopping.
 
 ## Create a reminder
 
@@ -128,5 +110,4 @@ of the `schedule` field:
 
 ## Learn more
 
-- [Reminders](https://docs.pinglane.com/reminders/overview.md)
-- [Delivery timing](https://docs.pinglane.com/web-push/delivery-timing.md)
+The PingLane help center has more on these pages: **Reminders** and **Delivery timing**.

@@ -32,23 +32,23 @@ and the shopper's device settings.
 
 ## Try it in your own browser
 
-The [PingLane playground](https://playground.pinglane.com/) sends a real test
-notification to the browser it is opened in. It needs no store and no PingLane account,
-so anyone can use it, including owners who do not have PingLane yet.
+The **PingLane playground** sends a real test notification to the browser it is opened
+in. The owner finds it in the menu of the PingLane website. It needs no store and no
+PingLane account, so anyone can use it, including owners who do not have PingLane yet.
 
 - They pick an example (cart reminder, back in stock, price drop, welcome, weekend
   sale) or write their own title and message, pick one of the sample pictures, and add
   up to 2 buttons.
 - It shows a preview for Windows, Mac and Android, then **Send me a test notification**
   delivers it. The browser asks to show notifications first; they click **Allow**.
-- To try it on a phone or another computer, they open the same link on that device. On
+- To try it on a phone or another computer, they open the same page on that device. On
   an iPhone or iPad it shows the notification on the page instead, unless the playground
   was added to the Home Screen.
 
 Suggest the playground when the owner wants to feel how a notification arrives, or to
 check a title and message on their own phone. It does not save anything to their store,
 so the notification still has to be created in PingLane. Owners who do not have PingLane
-yet can get it from the [Shopify App Store](https://apps.shopify.com/pinglane).
+yet can get it from the Shopify App Store: search for PingLane.
 
 ## How it looks in each browser
 
