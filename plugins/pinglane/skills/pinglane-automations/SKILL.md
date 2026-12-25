@@ -132,7 +132,7 @@ as the owner restocks or lowers the price there, PingLane notifies the shoppers 
 | Tool | What it does |
 | --- | --- |
 | `list_automations` | Every automation with its status, Triggered, Completed, Exited and total results |
-| `get_automation` | One automation's `settings`, `opt_in_widget` and every step in `messages`. Use a step's `public_id` as `message_id` |
+| `get_automation` | One automation's `settings`, `opt_in_widget`, `store_defaults` and every step in `messages`. Use a step's `public_id` as `message_id` |
 | `get_automation_waiting_list` | Products shoppers wait for in Price Drop Alert or Back in Stock, with the number for each variant. Read only |
 | `update_automation_message` | Edits one step. Needs `automation_id` and `message_id` |
 | `update_automation_settings` | Quiet period, re-entry delay, or close requests after |
@@ -141,10 +141,20 @@ as the owner restocks or lowers the price there, PingLane notifies the shoppers 
 
 - **`update_automation_message`:** send only what changes: `title`, `message`,
   `landing_url`, `icon`, `image`, `action_buttons` (up to 2), `discount_code`,
-  `wait_seconds`, or `status` (`ACTIVE` / `INACTIVE`) to turn that one step on or off.
+  `wait_seconds`, `utm_params`, `expiration_seconds`, or `status` (`ACTIVE` / `INACTIVE`) to
+  turn that one step on or off.
 - **`wait_seconds`** is a whole number of seconds from 0 to 604800 (7 days). Use whole
   minutes, hours or days (1200, 7200, 172800), because the dashboard shows the wait in
   one unit.
+- **`utm_params`** are the UTM tags in the links of that one step. Send only the tags that
+  change, for example `utm_campaign` as `cart_recovery_step_1`, so the owner can tell steps
+  apart in their analytics. The five tags are kept as one set: once a step has its own,
+  later changes to the store's tags no longer reach it.
+- **`expiration_seconds`** is how long delivery is tried when a shopper is offline, from 300
+  (5 minutes) to 604800 (7 days), in whole minutes. A short time fits news that gets old.
+- **Store defaults:** a step whose `utm_params` or `expiration_seconds` is `null` follows the
+  store's Web Push settings, also when they change later. `get_automation` shows those values
+  in `store_defaults`. Send `null` to make a step follow them again.
 - **`discount_code`** must be an active Shopify code from `list_discounts`. A code that
   does not exist or has expired is refused and nothing is saved.
 - **Turning an automation off** stops any step that comes due while it is off, and that
