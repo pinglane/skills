@@ -3,7 +3,7 @@
   "name": "com.pinglane/mcp",
   "title": "PingLane",
   "description": "Web push notifications for Shopify stores: campaigns, reminders, segments and reports.",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "websiteUrl": "https://docs.pinglane.com/ai-agents/overview/",
   "repository": {
     "url": "https://github.com/pinglane/skills",

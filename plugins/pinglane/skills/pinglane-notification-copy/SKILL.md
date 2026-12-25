@@ -113,19 +113,22 @@ Variables are filled for each shopper at send time.
 Expiration is how long browser push services hold a notification for a device that is
 offline. After that, it is dropped, so nobody gets a stale offer days later.
 
-The message tools do not set expiration or UTM tracking tags:
+The tools set expiration and UTM tracking tags for automation messages only:
 
 - **A campaign or reminder created with the tools** is sent with a 3-day expiration and
   no UTM tags. If the owner wants UTM tags, add them to the landing URL yourself, or the
   owner sets them in the dashboard editor. They can change the expiration there too.
 - **Editing a message** keeps the expiration and UTM tags it already has.
-- **1-to-1 Pushes, automation and Shopify Flow messages** always use the store settings from
+- **An automation message** follows the store settings until it gets its own values:
+  `update_automation_message` sets `expiration_seconds` and `utm_params`, and `null` goes
+  back to the store settings.
+- **1-to-1 Pushes and Shopify Flow messages** always use the store settings from
   **Settings → Web Push**. `get_web_push_settings` shows the store's UTM tags and
   `update_web_push_settings` changes them. Only the owner can change the store's default
   expiration, in the dashboard.
 
-When a message needs a different expiration, tell the owner and suggest a value from
-this table.
+When a message needs a different expiration, suggest a value from this table. Set it
+yourself on an automation message; for the others, tell the owner where to change it.
 
 | Message | Expiration |
 | --- | --- |
