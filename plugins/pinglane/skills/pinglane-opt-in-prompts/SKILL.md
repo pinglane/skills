@@ -43,9 +43,13 @@ How to work:
   part (Split Action has no headline, Accent Badge has no dismiss button).
   `list_prompt_styles` does not say which. A word the style lacks is refused, and the
   error names the words it has; `get_prompt` shows only the words a prompt has.
-- **`{{store_name}}` is not filled in,** on the store or in the preview: some styles use
-  it as a placeholder for the owner to replace. Replace it with the store's name
-  (`get_store`) before the prompt goes live, and tell the owner.
+- **A new prompt is ready to use.** It starts with the words and display rules of its
+  style, and the store's real name where the style shows one. Send only what the owner
+  wants different, and tell them the words and timing it starts with. The words speak of
+  sales and new arrivals: if the store has no sales, offer other words.
+- **`{{store_name}}` in words you send is not filled in,** on the store or in the preview.
+  Write the store's name itself (`get_store`). If an older prompt still shows the
+  placeholder, replace it and tell the owner.
 - **Theme color:** one of Slate, Indigo, Blue, Sky, Teal, Emerald, Lime, Amber, Orange,
   Rose, Pink, Purple, or any hex such as `#2563eb`. It recolors the parts drawn in the
   prompt's main color: the Allow button, the bell icon and the circle behind it. The
@@ -77,8 +81,9 @@ Browsers let a site show their **native prompt** (the store's web address
 never lets the store ask again. Only the shopper can undo that, in browser settings.
 
 So PingLane shows its own **opt-in prompt** first, in the store's colors and words.
-Shoppers who are not ready click "Not now", which costs nothing. Only shoppers who click
-**Allow** see the native prompt. This protects the store from permanent blocks.
+Shoppers who are not ready click "Not now", which costs nothing. Only shoppers who say yes
+("Notify me" in a new prompt) see the native prompt, with its own **Allow** button. This
+protects the store from permanent blocks.
 
 ## Prompt styles
 
@@ -87,7 +92,7 @@ Shoppers who are not ready click "Not now", which costs nothing. Only shoppers w
 | **Toast** | Compact card in the top right corner | Minimal, low interruption; mobile-heavy stores |
 | **Corner** | Card in the bottom right corner | Most stores; room for a logo and a reason to subscribe |
 | **Safari Classic** / **Modern Safari** | Centered card | A familiar dialog look |
-| **Spotlight** | Centered card, optional dimmed background | Launches, drops, big sales |
+| **Spotlight** | Centered card with a dimmed background | Launches, drops, big sales |
 | **Split Action** | Card in the top right corner with two choices | A clear yes or later |
 | **Safari** | Wide top banner | Desktop-heavy stores |
 | **Accent Badge** | Small top badge with one button | Friendly, unobtrusive |
@@ -110,20 +115,31 @@ in the store's language.
 
 ## Targeting and timing
 
-| Rule | Options | Default |
+| Rule | Options | A new prompt starts with |
 | --- | --- | --- |
-| Trigger | After a delay (0 to 300 seconds) or after scrolling (0 to 100%) | 5 seconds |
+| Trigger | After a delay (0 to 300 seconds) or after scrolling (0 to 100%) | A delay that depends on the style |
 | Pages | Up to 32 URLs on the show list and 32 on the hide list (contains / is exactly); hide wins | All pages |
 | Devices | Desktop, Mobile | Both |
-| Browsers | Chrome (all Chrome-family browsers), Firefox, Safari (all iPhone and iPad browsers) | All |
+| Browsers | Chrome (all Chrome-family browsers), Firefox, Safari (all iPhone and iPad browsers) | All; Native: Chrome only |
 | Countries | Up to 32 on the show list and 32 on the hide list | All |
-| Show count | 1 to 1,000 times, or unlimited | Unlimited |
-| Hide after "Not now" | 0 to 365 days | 7 days |
+| Show count | 1 to 1,000 times, or unlimited | Depends on the style |
+| Hide after "Not now" | 0 to 365 days | Depends on the style |
+
+What each style starts with:
+
+| Style | Delay | Show count | Hide after "Not now" |
+| --- | --- | --- | --- |
+| Toast, Corner, Split Action, Safari, Accent Badge | 10 seconds | 10 times | 7 days |
+| Safari Classic, Modern Safari, Spotlight | 20 seconds | 5 times | 14 days |
+| Native | 20 seconds | 3 times | 14 days |
+
+Spotlight also dims the page behind it (40%). Prompts the store already has keep their own
+rules: read them with `get_prompt`.
 
 Advice to give:
 
-- Use a delay of 5 to 15 seconds, never 0. A visitor who just arrived has not seen what
-  the store sells.
+- Keep the style's delay, or use 5 to 20 seconds, never 0. A visitor who just arrived
+  has not seen what the store sells.
 - Exclude `/cart` and `/checkout` so buyers are never interrupted.
 - Multiple active prompts can't be ranked. Keep their rules from overlapping, for
   example an everyday Toast that excludes `/collections/sale` and a Spotlight that
@@ -131,7 +147,7 @@ Advice to give:
 
 ## The blocked shoppers guide (resubscribe prompt)
 
-When a shopper who blocked notifications later clicks **Allow** on an opt-in prompt, the
+When a shopper who blocked notifications later says yes on an opt-in prompt, the
 subscribe button or the product alert button, PingLane shows illustrated steps for their
 exact browser to unblock the store, then a reload button (**Done, Reload** by default).
 It never appears uninvited. After they unblock, PingLane turns their earlier subscriber
