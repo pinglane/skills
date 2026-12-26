@@ -42,6 +42,10 @@ The plan tools only read. To upgrade, downgrade, cancel or renew the plan, the o
 opens **Pricing & Billing** in the PingLane app. Send them
 there too when a tool says the monthly limit is reached.
 
+In `get_plan_usage`, `bonus` is extra notifications each period that PingLane gave the
+account. It is already included in `limit`, so do not add it again. Mention it only when
+it is more than 0.
+
 All subscriber tools return **counts only**. No tool returns a shopper's personal details.
 
 ## Dates
