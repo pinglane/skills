@@ -60,7 +60,7 @@ The repeating example above means every Friday at 09:00, starting on Friday 18 D
 | --- | --- |
 | **Draft** | Saved, nothing sends |
 | **Active** | Live; shows the next run and last send. While its segment is turned off, each send is skipped, and a skipped last send leaves it **Completed**, see below |
-| **Paused** | The app was removed from the store; resumes if it is added back within 90 days |
+| **Paused** | The app was removed from the store; resumes if it is added back within 25 days |
 | **Completed** | All sends done: a one-time reminder sent, or the stop rule was reached |
 | **Cancelled** | Stopped for good, with `deactivate_reminder` or because its segment was deleted (`cancelled_reason`: `SEGMENT_DELETED`) |
 
