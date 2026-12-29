@@ -48,7 +48,7 @@ The repeating example above means every Friday at 09:00, starting on Friday 18 D
 2. Pick the audience: all subscribers, or a segment from `list_segments`.
 3. Write the message. It repeats, so avoid one-time words such as "this weekend only" or
    "ends tonight" unless the schedule matches them.
-4. `create_reminder` with a `name` (up to 128 characters, only the owner sees it), an
+4. `create_web_push_reminder` with a `name` (up to 128 characters, only the owner sees it), an
    optional `description`, the `schedule` and the message.
    - `status: "DRAFT"` saves it without sending.
    - `status: "ACTIVE"` schedules real sends to shoppers. Before you use it, show the
@@ -66,7 +66,7 @@ The repeating example above means every Friday at 09:00, starting on Friday 18 D
 
 ## Changing and stopping
 
-- `update_reminder` edits a draft or active reminder. Only the fields you send change,
+- `update_web_push_reminder` edits a draft or active reminder. Only the fields you send change,
   and changes apply from the **next** send. `schedule` is replaced as a whole: get it
   with `get_reminder` and send the full object.
 - A running repeating reminder keeps its `start_at`, although it has passed. A new
@@ -93,7 +93,7 @@ The repeating example above means every Friday at 09:00, starting on Friday 18 D
   `max_occurrences`. The reminder stays `ACTIVE` (or `COMPLETED` if that was its last
   run), and `next_run_at`, `last_sent_at` and `executions` keep moving although nothing
   was sent. It sends again at its next run once the segment is turned back on, or after
-  you move it to another segment with `update_reminder`. To check whether an `ACTIVE`
+  you move it to another segment with `update_web_push_reminder`. To check whether an `ACTIVE`
   reminder is skipping its sends, read its segment with `get_segment`: `INACTIVE` means
   every send is skipped until the segment is on again. A flat Sent alone is not proof: a
   send skipped at the monthly limit, or a segment that matched nobody, also leaves Sent

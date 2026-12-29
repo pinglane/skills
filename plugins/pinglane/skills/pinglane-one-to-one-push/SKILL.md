@@ -40,7 +40,7 @@ If two people share a browser, it belongs to the one who logged in or ordered la
    anything.
 3. **Write the content:** `title`, `message` and `landing_url`, and optional `icon`,
    `image`, `action_buttons`, `discount_code` and `require_interaction`.
-4. **Call `send_to_customer` without `confirm`.** It sends nothing and returns a summary.
+4. **Call `send_web_push_to_customer` without `confirm`.** It sends nothing and returns a summary.
    Show the owner the title, message, link, which customer they named, and how many devices
    it reaches.
 5. **After a clear yes, call it again** with the same values and `confirm: true`.
@@ -94,7 +94,7 @@ Owner: "Tell Maya her Oslo Boots are back in size 38," and gives you her email a
 1. `check_customer_devices` with that email → one mobile device.
 2. Draft: title "Your size is back", message "The Oslo Boots are in stock again in size 38.",
    link to the boots.
-3. `send_to_customer` without `confirm` → show the summary and ask.
+3. `send_web_push_to_customer` without `confirm` → show the summary and ask.
 4. The owner says yes → the same call with `confirm: true`.
 
 ## Learn more
