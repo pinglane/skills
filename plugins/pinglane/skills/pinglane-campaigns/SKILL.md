@@ -19,6 +19,9 @@ one segment, either now or at a scheduled time. Write the content with the
 | Message shoppers after they subscribe, view a product, leave a cart, or ask for a price drop or restock | **Automation** (`pinglane-automations`) |
 | Notify every customer automatically about their order, shipment or refund | Shopify Flow, set up in Shopify (`get_shopify_flow` shows its results) |
 
+PingLane sends web push only. Asked for an email or a text message? Say so, offer a web push, and wait
+for a yes.
+
 ## Create a campaign step by step
 
 1. **Know the store.** Call `get_store` for the store name, URL, time zone and currency.
@@ -44,7 +47,7 @@ one segment, either now or at a scheduled time. Write the content with the
 These return a summary on the first call and act only when called again with
 `confirm: true`. Show the summary to the owner and call again after they say yes:
 
-- `create_campaign` or `update_campaign` with `SENDING`
+- `create_web_push_campaign` or `update_web_push_campaign` with `SENDING`
 - `SCHEDULED` with a `scheduled_at` that passed less than 5 minutes ago (it sends right
   away)
 - `resend_campaign`
@@ -73,8 +76,8 @@ save a draft and let the owner review it in the dashboard.
 
 | Status | Meaning | What the tools can do |
 | --- | --- | --- |
-| **Draft** | Saved, not scheduled | `update_campaign`, schedule or send, `delete_campaign` |
-| **Scheduled** | Waiting for its time | `update_campaign`, `delete_campaign` |
+| **Draft** | Saved, not scheduled | `update_web_push_campaign`, schedule or send, `delete_campaign` |
+| **Scheduled** | Waiting for its time | `update_web_push_campaign`, `delete_campaign` |
 | **Sending** | Handing notifications to push services | `cancel_campaign` stops the rest |
 | **Sent** | Finished | Read results; `resend_campaign` sends it again |
 | **Cancelled** | Stopped early: by the owner, the monthly limit, a segment that was turned off or deleted, or the app being removed from the store. `list_campaigns` and `get_campaign` give the reason in `cancelled_reason` | `delete_campaign`, or create a new one |

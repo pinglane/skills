@@ -10,8 +10,8 @@ messages from every other site and app. Shoppers glance at it for about a second
 field below exists to make that second count.
 
 Use this skill for the content of any PingLane message: campaigns
-(`create_campaign`, `update_campaign`), 1-to-1 Pushes (`send_to_customer`), reminders
-(`create_reminder`, `update_reminder`)
+(`create_web_push_campaign`, `update_web_push_campaign`), 1-to-1 Pushes (`send_web_push_to_customer`), reminders
+(`create_web_push_reminder`, `update_web_push_reminder`)
 and automation steps (`update_automation_message`).
 
 ## Voice
