@@ -1,6 +1,6 @@
 ---
 name: pinglane-opt-in-prompts
-description: Explain, create and change how shoppers subscribe to PingLane web push - opt-in prompts (prompt styles, words, theme color, display rules), the browser's native prompt, the blocked shoppers guide (resubscribe prompt), the subscribe button, iPhone and iPad Home Screen rules, and growing subscribers. Use when the store owner asks how to get more subscribers, wants a new prompt or different words, colors, timing or pages, asks why a prompt is not showing, which style to use, what happens when a shopper blocks notifications, or how shoppers turn notifications off.
+description: Explain, create and change how shoppers subscribe to PingLane web push - opt-in prompts (prompt styles, words, theme color, display rules), the browser's native prompt, the blocked shoppers guide (resubscribe prompt), the subscribe button, iPhone and iPad Home Screen rules, and growing subscribers. Use when the store owner asks how to get more subscribers, wants a new prompt or different words, colors, timing or pages, wants to ask at the right moment (a product in the cart, a sold-out product, a second visit, about to leave), asks why a prompt is not showing, which style to use, what happens when a shopper blocks notifications, or how shoppers turn notifications off.
 ---
 
 # How shoppers subscribe
@@ -58,8 +58,8 @@ How to work:
   In the Safari, Modern Safari, Split Action and Spotlight styles the bell is a
   picture, so the bell and its circle keep their colors. Tell the owner, and point them
   to the prompt editor if they want to change them.
-- **Display rules** match the dashboard's **Display rules** sheet: `trigger` (delay or
-  scroll), `delay_seconds`, `scroll_percentage`, `total_times_to_show` (`-1` for no
+- **Display rules** match the dashboard's **Display rules** sheet: `trigger_rule` (when
+  the prompt shows, see "Trigger rules" below), `total_times_to_show` (`-1` for no
   limit), `wait_days_after_dismiss`, `devices`, `browsers`, `show_on_urls` /
   `hide_on_urls`, `show_in_countries` / `hide_in_countries` (two-letter codes),
   `page_backdrop` and `backdrop_strength`. A hide rule always wins: the same country or
@@ -117,7 +117,7 @@ in the store's language.
 
 | Rule | Options | A new prompt starts with |
 | --- | --- | --- |
-| Trigger | After a delay (0 to 300 seconds) or after scrolling (0 to 100%) | A delay that depends on the style |
+| Trigger rule | 1 to 24 conditions, all or any of them | Time on this page, depends on the style |
 | Pages | Up to 32 URLs on the show list and 32 on the hide list (contains / is exactly); hide wins | All pages |
 | Devices | Desktop, Mobile | Both |
 | Browsers | Chrome (all Chrome-family browsers), Firefox, Safari (all iPhone and iPad browsers) | All; Native: Chrome only |
@@ -127,7 +127,7 @@ in the store's language.
 
 What each style starts with:
 
-| Style | Delay | Show count | Hide after "Not now" |
+| Style | Time on this page | Show count | Hide after "Not now" |
 | --- | --- | --- | --- |
 | Toast, Corner, Split Action, Safari, Accent Badge | 10 seconds | 10 times | 7 days |
 | Safari Classic, Modern Safari, Spotlight | 20 seconds | 5 times | 14 days |
@@ -138,12 +138,90 @@ rules: read them with `get_prompt`.
 
 Advice to give:
 
-- Keep the style's delay, or use 5 to 20 seconds, never 0. A visitor who just arrived
-  has not seen what the store sells.
+- For a general prompt keep the style's time, or use 5 to 20 seconds, never 0. A visitor
+  who just arrived has not seen what the store sells.
 - Exclude `/cart` and `/checkout` so buyers are never interrupted.
-- Multiple active prompts can't be ranked. Keep their rules from overlapping, for
-  example an everyday Toast that excludes `/collections/sale` and a Spotlight that
-  includes it.
+- One general prompt plus one for a special moment works well: an everyday Toast, and a
+  prompt for shoppers with a product in the cart.
+
+## Trigger rules
+
+Each prompt has exactly one trigger rule. It says **when** the prompt shows. Pages,
+devices, browsers, countries, the show count and the hide days are not part of it: they
+must always fit too, also when the rule uses "any".
+
+Send `trigger_rule` with `conditions` and `match` (`all`, or `any` for one of them). Each
+condition has a `condition` name and, where the table says so, an `operator`, a `value`
+and a `period`.
+
+| `condition` | `operator` | `value` | `period` |
+| --- | --- | --- | --- |
+| Time on this page | at least | 0 to 300 seconds | none |
+| Scrolled | at least | 0 to 100 percent | none |
+| Products in cart | at least, less than | 1 to 999 items | none |
+| Current product | is | sold out, in stock | none |
+| Products viewed | at least, less than | 1 to 50 different products | in this visit, in the last 7 days, in the last 30 days |
+| Views of the current product | at least | 1 to 999 | in the last 7 days, in the last 30 days |
+| Pages opened | at least, less than | 1 to 999, with less than from 2 | in this visit, in the last 7 days, in the last 30 days |
+| Visits to the store | at least, less than | 1 to 999, with less than from 2; the visit of now counts | in the last 7 days, in the last 30 days |
+| Time in the store | at least | 1 to 3,600 seconds, across all pages | none |
+| Page type | is, is not | Home page, Product page, Collection page, Cart page, Search page, Blog page, Other page | none |
+| About to leave | none | none | none |
+
+- **The list you send replaces the saved rule.** To change one part, read the rule with
+  `get_prompt` first and send all conditions back.
+- **`trigger` with `delay_seconds` or `scroll_percentage` still works** as a short way for
+  a rule with only a time or a scroll condition. It replaces a longer rule, so never use
+  it on a prompt whose rule has other conditions.
+- **Refused:** an exact copy of a condition, and conditions that can never be true
+  together, such as a sold-out product on the home page. The error says which one.
+- **About to leave:** on a computer, the mouse leaves the page at the top. On a phone or
+  tablet, the shopper swipes back up fast. On phones it is a guess, so tell the owner. To
+  reach more phone shoppers, use `any` with a second moment, such as 30 seconds on the
+  page.
+
+The dashboard offers ready-made rules under **Browse Rules**. The tools take the
+conditions, not the names. When the owner names one or describes the moment, send:
+
+| Ready-made rule | Conditions (all of them) | An idea for the headline |
+| --- | --- | --- |
+| After a Delay | Time on this page at least 5 | "Hear about our next sale first" |
+| After Scrolling | Scrolled at least 50 | "Hear about our next sale first" |
+| Back in Stock Ask | Current product is sold out, Time on this page at least 3 | "Want to know when it's back?" |
+| Cart Saver | Products in cart at least 1, Time on this page at least 10 | "Not ready to buy yet?" |
+| Cart Exit | Products in cart at least 1, About to leave | "Before you go" |
+| Interested Shopper | Products viewed at least 3 in this visit, Time on this page at least 5 | "Like what you see?" |
+| Second Look | Views of the current product at least 2 in the last 30 days, Time on this page at least 5 | "Still thinking about this one?" |
+| Returning Visitor | Visits to the store at least 2 in the last 30 days, Time on this page at least 5 | "Welcome back" |
+| Engaged Visitor | Time in the store at least 60, Pages opened at least 2 in this visit | "Hear about our next sale first" |
+| Leaving Visitor | Pages opened at least 2 in this visit, About to leave | "Before you go" |
+
+A rule never changes the words, so offer words that fit the moment. Say too that the
+shopper hears about sales and news, because everyone who allows notifications becomes a
+subscriber for campaigns.
+
+**What happens after Allow.** Some rules are about one product, so PingLane keeps the
+promise by itself:
+
+| The rule has | What PingLane does | What must be on |
+| --- | --- | --- |
+| Current product is sold out | Saves a restock request for that product | Back in Stock |
+| Views of the current product | Saves a price drop request, or a restock request when it is sold out | Price Drop Alert, Back in Stock |
+| Products in cart | Starts Cart Recovery for the product added last | Cart Recovery, and the shopper accepted cookies where the store asks |
+
+Check with `list_automations` before you write such a promise. If the automation is off,
+say so and use other words, or offer to turn it on.
+
+**Several active prompts.** At most one shows on a page. A prompt about what the shopper
+did (cart, products, visits, leaving) goes before a general one (time, scrolling, page
+type), which waits for it up to 30 seconds. Otherwise the one that is ready first shows.
+After "Not now", no other prompt asks in the same visit.
+
+**What the browser remembers.** Products viewed, pages, visits and time in the store are
+remembered only in the shopper's own browser, for up to 30 days, and never sent to
+PingLane. Counting starts when an active prompt needs it. Where the store asks for cookie
+consent, it starts only after the shopper accepts analytics. The owner should mention it
+in their privacy policy: the help center page **GDPR and your store** has a text for it.
 
 ## The blocked shoppers guide (resubscribe prompt)
 
@@ -183,9 +261,10 @@ and desktop.
 
 Shoppers already subscribed in that browser, shoppers who turned notifications off,
 shoppers who recently dismissed or blocked (until the hide days pass), shoppers who
-reached the prompt's show count, visitors excluded by the prompt's rules,
-password-protected stores, and iPhone or iPad visitors outside a Home Screen web app. A
-store with no **active** prompt shows none: drafts and inactive prompts never show.
+reached the prompt's show count, visitors excluded by the prompt's rules, visitors for whom
+its trigger rule is not true yet, password-protected stores, and iPhone or iPad visitors
+outside a Home Screen web app. A store with no **active** prompt shows none: drafts and
+inactive prompts never show.
 
 Nobody can subscribe in a private or Incognito window. Some browsers show no prompt there.
 Chrome and Edge can still show it, but after **Allow** the browser refuses by itself. Ask
@@ -193,6 +272,6 @@ the owner to test in a normal window.
 
 ## Learn more
 
-The PingLane help center has more on these pages: **Opt-in prompts**, **Targeting and
-timing**, **Blocked shoppers**, **Subscribe button**, **iPhone and iPad** and **Prompt
-not showing**.
+The PingLane help center has more on these pages: **Opt-in prompts**, **Trigger rules**,
+**Targeting and timing**, **Blocked shoppers**, **Subscribe button**, **iPhone and iPad**
+and **Prompt not showing**.
