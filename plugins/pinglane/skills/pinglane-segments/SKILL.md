@@ -111,8 +111,8 @@ Location is estimated from the shopper's network and can be approximate (VPNs).
 
 Write dates in time filters with their UTC offset, such as `2026-12-20T10:00:00+05:30`. Use
 the store time zone (`default_timezone` from `get_store`) unless the owner names another. A
-date alone, such as `2026-12-31`, is a day in the store time zone: `start_date` counts from
-its first minute and `end_date` includes all of it.
+date alone, such as `2026-12-31`, is a day in the store time zone: `before` and `end_date`
+include all of it, `after` and `start_date` count from its first minute.
 
 ## Managing segments
 
