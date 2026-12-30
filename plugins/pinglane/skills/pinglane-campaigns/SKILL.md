@@ -34,7 +34,7 @@ for a yes.
    If the limit is too low, the owner can move to a bigger plan on the
    **Pricing & Billing** page in the PingLane app. No tool can change the plan.
 5. **Before you schedule or send, show the owner the full notification** (title,
-   message, link, audience, time in the store time zone) and wait for a clear yes.
+   message, link, audience, time with its time zone) and wait for a clear yes.
    A draft needs no yes.
 6. **Save it:**
    - `status: "DRAFT"` saves without sending and needs no yes. If the monthly limit is
@@ -62,8 +62,15 @@ save a draft and let the owner review it in the dashboard.
 
 ## Timing
 
-- Times you send are **store time** (the time zone from `get_store`), for example
-  `2026-12-20T10:00`. Say the time zone when you confirm.
+- Send every time with its **UTC offset**, for example `2026-12-20T10:00:00+05:30`. Tools
+  show times the same way, in the store time zone (from `get_store`).
+- **Whose time zone?** If the owner names one ("6 PM India time"), use its offset. If they
+  name none, use the store time zone. If it is unclear, ask. Use the offset of that date:
+  New York is `-05:00` in winter and `-04:00` in summer.
+- Name the time zone when you confirm. If the owner uses another zone than the store, say
+  both: "6:00 PM India time, 7:30 AM store time".
+- In the date filters of `list_campaigns`, a date alone such as `2026-12-31` counts as the
+  whole day. A send always needs a time of day.
 - Sending starts within 1 to 3 minutes of the chosen time, sometimes up to 5.
 - **Sale starting at 10:00:** schedule for 10:00 or 10:05, never earlier, or shoppers
   land on full prices.
