@@ -17,8 +17,8 @@ Write the content with `pinglane-notification-copy`.
 
 The schedule goes in the tool's `schedule` field, in one of two shapes:
 
-- Once: `{ "type": "ONE_TIME", "schedule": { "send_at": "2026-12-20T10:00" } }`
-- Repeating: `{ "type": "RECURRING", "recurrence": { "frequency": "WEEKLY", "interval": 1, "days_of_week": [5], "start_at": "2026-12-18T09:00", "end_mode": "NEVER" } }`
+- Once: `{ "type": "ONE_TIME", "schedule": { "send_at": "2026-12-20T10:00:00+05:30" } }`
+- Repeating: `{ "type": "RECURRING", "recurrence": { "frequency": "WEEKLY", "interval": 1, "days_of_week": [5], "start_at": "2026-12-18T09:00:00+05:30", "end_mode": "NEVER" } }`
 
 | Setting | Choices |
 | --- | --- |
@@ -28,9 +28,17 @@ The schedule goes in the tool's `schedule` field, in one of two shapes:
 | **Interval** | Every 1 to 365 days, weeks, months or years: `interval: 2` with `WEEKLY` is every two weeks |
 | **Stops** | `end_mode`: `NEVER`, `AFTER_OCCURRENCES` (with `max_occurrences`) or `ON_DATE` (with `end_at`, later than `start_at`) |
 
+- Send every time with its **UTC offset**, as in the examples. If the owner names a time
+  zone, use its offset on that date. If they name none, use the store time zone. If it is
+  unclear, ask.
+- `end_at` can be a date alone, such as `2027-01-31`: that whole day still counts.
 - A repeating reminder sends at `start_at`'s time of day, in the **store time zone**
   (from `get_store`), and keeps that local time through daylight saving changes.
   Shoppers elsewhere get it at the same moment in their own time.
+- `days_of_week` and `day_of_month` are days in the store time zone too. If the owner uses
+  another zone, work out the store's day first: Monday 02:00 in India is still Sunday in
+  New York. Tell the owner the store time it repeats at, because their own time can move
+  by an hour when clocks change.
 - Day 29, 30 or 31 sends on the last day in shorter months. A "5th Friday" sends on the
   last Friday in months with only four.
 - Sending starts within 1 to 3 minutes of the scheduled time, sometimes up to 5.
@@ -38,7 +46,7 @@ The schedule goes in the tool's `schedule` field, in one of two shapes:
 The first send happens exactly at `start_at`, so pick a `start_at` that falls on one of
 the chosen days.
 
-The repeating example above means every Friday at 09:00, starting on Friday 18 December
+For a store in India, the repeating example above means every Friday at 09:00, starting on Friday 18 December
 2026 and never stopping.
 
 ## Create a reminder
