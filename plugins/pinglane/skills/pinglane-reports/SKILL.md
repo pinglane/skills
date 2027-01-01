@@ -1,6 +1,6 @@
 ---
 name: pinglane-reports
-description: Read and explain PingLane results - Sent, Views, Clicks, View Rate, CTR, Orders and Attributed Revenue - for campaigns, reminders, automations and the whole store, plus subscriber count, growth, location, device and browser breakdowns, plan usage and the store's current plan. Use when the store owner asks how notifications are performing, how many subscribers they have, which plan they are on or when it renews, why views are lower than sent, why numbers differ from Shopify, or which message worked best.
+description: Read and explain PingLane results - Sent, Views, Clicks, View Rate, CTR, Orders and Attributed Revenue - for campaigns, reminders, automations and the whole store, plus subscriber count, growth, location, device and browser breakdowns, plan usage, the store's current plan and its team members. Use when the store owner asks how notifications are performing, how many subscribers they have, which plan they are on or when it renews, who has access to PingLane, why views are lower than sent, why numbers differ from Shopify, or which message worked best.
 ---
 
 # PingLane reports
@@ -37,14 +37,22 @@ default currency (`get_store`); PingLane does not convert currencies.
 | How much of the plan is used this period? | `get_plan_usage` |
 | Which plan is the store on? When does it renew or end? | `get_my_subscription` (plan, status, price, member since, current period, renews or ends on) |
 | What plans and prices are there? | `list_plans` (Free, Indie and Pro) |
+| Who can open the store in PingLane? | `list_team` (name, role, last sign-in) |
 
 The plan tools only read. To upgrade, downgrade, cancel or renew the plan, the owner
 opens **Pricing & Billing** in the PingLane app. Send them
-there too when a tool says the monthly limit is reached.
+there too when a tool says the monthly limit is reached. Only the store owner can cancel
+or go down to Free, not staff or a collaborator.
 
 In `get_plan_usage`, `bonus` is extra notifications each period that PingLane gave the
 account. It is already included in `limit`, so do not add it again. Mention it only when
 it is more than 0.
+
+`list_team` only reads, and shows no email addresses. Somebody who has access in Shopify but
+never opened PingLane is not in the list. To add a person, the owner gives them access to
+PingLane in the Shopify admin. To remove one, the store owner takes that access away in
+Shopify first, then removes the person under **Account menu → Team members**. Only in
+PingLane is not enough: whoever still has access in Shopify can sign in again.
 
 All subscriber tools return **counts only**. No tool returns a shopper's personal details.
 
